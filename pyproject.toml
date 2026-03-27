@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sikika"
+version = "0.1.0"
+description = "Bluetooth security scanner — discover nearby devices and their vulnerabilities"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "OsteenK"}]
+dependencies = [
+    "bleak>=0.21.0",
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+sikika = "sikika.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["sikika*"]
+
+[tool.setuptools.package-data]
+sikika = ["../data/*.json"]
